@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #f3f4f6;
+            color: #374151;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #e5e7eb;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .route-card, .passenger-card, .waiting-card {
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .route-card:hover, .passenger-card:hover, .waiting-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .route-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .route-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .route-details {
+            text-align: right;
+        }
+
+        .seats-available {
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .seats-low {
+            color: #f59e0b;
+        }
+
+        .city-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .city-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #9ca3af;
+            padding: 40px;
+            font-size: 16px;
+        }
+
+        .pnr-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .waiting-badge {
+            background: #f59e0b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .route-result {
+            background: #ede9fe;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .route-path {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .route-city {
+            padding: 8px 16px;
+            background: white;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .arrow {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .graph-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .graph-table th,
+        .graph-table td {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .graph-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .graph-table td {
+            background: #f9fafb;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .tabs {
+                justify-content: center;
+            }
+
+            .route-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .route-details {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚌 Bus Ticket Booking Portal</h1>
+            <p>Book your journey with ease</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('cities')">🏙️ Cities</button>
+            <button class="tab" onclick="showTab('routes')">🗺️ Routes</button>
+            <button class="tab" onclick="showTab('book')">✅ Book Ticket</button>
+            <button class="tab" onclick="showTab('cancel')">❌ Cancel Ticket</button>
+            <button class="tab" onclick="showTab('passengers')">👥 Passengers</button>
+            <button class="tab" onclick="showTab('waiting')">⏰ Waiting List</button>
+            <button class="tab" onclick="showTab('shortest')">📍 Shortest Route</button>
+            <button class="tab" onclick="showTab('graph')">📊 Graph</button>
+        </div>
+
+        <div class="content">
+            <!-- Cities Section -->
+            <div id="cities" class="section active">
+                <h2>Available Cities</h2>
+                <div class="city-list" id="cityList"></div>
+            </div>
+
+            <!-- Routes Section -->
+            <div id="routes" class="section">
+                <h2>Available Routes</h2>
+                <div id="routesList"></div>
+            </div>
+
+            <!-- Book Ticket Section -->
+            <div id="book" class="section">
+                <h2>Book Your Ticket</h2>
+                <div class="form-group">
+                    <label>Passenger Name</label>
+                    <input type="text" id="bookName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Source City</label>
+                    <select id="bookSource">
+                        <option value="">Select source</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Destination City</label>
+                    <select id="bookDest">
+                        <option value="">Select destination</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="bookTicket()">Book Ticket</button>
+            </div>
+
+            <!-- Cancel Ticket Section -->
+            <div id="cancel" class="section">
+                <h2>Cancel Ticket</h2>
+                <div class="form-group">
+                    <label>Enter PNR Number</label>
+                    <input type="number" id="cancelPNR" placeholder="Enter PNR to cancel">
+                </div>
+                <button class="btn btn-danger" onclick="cancelTicket()">Cancel Ticket</button>
+            </div>
+
+            <!-- Passengers Section -->
+            <div id="passengers" class="section">
+                <h2>Passenger Records</h2>
+                <div id="passengersList"></div>
+            </div>
+
+            <!-- Waiting List Section -->
+            <div id="waiting" class="section">
+                <h2>Waiting List</h2>
+                <div id="waitingList"></div>
+            </div>
+
+            <!-- Shortest Route Section -->
+            <div id="shortest" class="section">
+                <h2>Find Shortest Route</h2>
+                <div class="form-group">
+                    <label>Source City</label>
+                    <select id="routeSource">
+                        <option value="">Select source</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Destination City</label>
+                    <select id="routeDest">
+                        <option value="">Select destination</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="findShortestRoute()">Find Route</button>
+                <div id="routeResult"></div>
+            </div>
+
+            <!-- Graph Section -->
+            <div id="graph" class="section">
+                <h2>City Graph (Adjacency Matrix)</h2>
+                <div id="graphTable"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structures
+        const MAX_SEATS = 5;
+        const cities = ["Chennai", "Bangalore", "Hyderabad", "Mumbai", "Delhi"];
+        const graph = [
+            [0, 350, 630, 0, 0],
+            [350, 0, 570, 0, 0],
+            [630, 570, 0, 700, 0],
+            [0, 0, 700, 0, 1440],
+            [0, 0, 0, 1440, 0]
+        ];
+
+        let seats = [];
+        let passengers = [];
+        let waitingList = [];
+        let pnrCounter = 1000;
+
+        // Initialize
+        function init() {
+            seats = graph.map(row => row.map(val => val !== 0 ? MAX_SEATS : 0));
+            populateSelects();
+            renderCities();
+            renderRoutes();
+            renderPassengers();
+            renderWaitingList();
+            renderGraph();
+        }
+
+        function populateSelects() {
+            const selects = ['bookSource', 'bookDest', 'routeSource', 'routeDest'];
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                select.innerHTML = '<option value="">Select city</option>';
+                cities.forEach((city, idx) => {
+                    select.innerHTML += `<option value="${idx}">${city}</option>`;
+                });
+            });
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Refresh content when switching tabs
+            if (tabName === 'routes') renderRoutes();
+            if (tabName === 'passengers') renderPassengers();
+            if (tabName === 'waiting') renderWaitingList();
+        }
+
+        function renderCities() {
+            const cityList = document.getElementById('cityList');
+            cityList.innerHTML = cities.map((city, idx) => 
+                `<div class="city-item">${idx + 1}. ${city}</div>`
+            ).join('');
+        }
+
+        function renderRoutes() {
+            const routesList = document.getElementById('routesList');
+            let html = '';
+            
+            for (let i = 0; i < cities.length; i++) {
+                for (let j = i + 1; j < cities.length; j++) {
+                    if (graph[i][j] !== 0) {
+                        const seatsLeft = seats[i][j];
+                        const seatsClass = seatsLeft > 2 ? 'seats-available' : 'seats-low';
+                        html += `
+                            <div class="route-card">
+                                <div class="route-info">
+                                    <span style="font-weight: 600; font-size: 18px;">${cities[i]}</span>
+                                    <span style="color: #9ca3af; font-size: 20px;">→</span>
+                                    <span style="font-weight: 600; font-size: 18px;">${cities[j]}</span>
+                                </div>
+                                <div class="route-details">
+                                    <div style="color: #6b7280; margin-bottom: 5px;">${graph[i][j]} km</div>
+                                    <div class="${seatsClass}">${seatsLeft} seats left</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            }
+            
+            routesList.innerHTML = html || '<div class="empty-state">No routes available</div>';
+        }
+
+        function bookTicket() {
+            const name = document.getElementById('bookName').value.trim();
+            const source = parseInt(document.getElementById('bookSource').value);
+            const dest = parseInt(document.getElementById('bookDest').value);
+
+            if (!name) {
+                alert('Please enter passenger name');
+                return;
+            }
+
+            if (isNaN(source) || isNaN(dest)) {
+                alert('Please select both source and destination');
+                return;
+            }
+
+            if (graph[source][dest] === 0) {
+                alert('Invalid route!');
+                return;
+            }
+
+            if (seats[source][dest] > 0) {
+                const newPNR = ++pnrCounter;
+                passengers.push({
+                    PNR: newPNR,
+                    name: name,
+                    source: cities[source],
+                    destination: cities[dest]
+                });
+                passengers.sort((a, b) => a.PNR - b.PNR);
+                
+                seats[source][dest]--;
+                seats[dest][source]--;
+                
+                alert(`✅ Ticket booked! PNR: ${newPNR} | Remaining seats: ${seats[source][dest]}`);
+                
+                document.getElementById('bookName').value = '';
+                document.getElementById('bookSource').value = '';
+                document.getElementById('bookDest').value = '';
+                
+                renderRoutes();
+            } else {
+                waitingList.push({
+                    name: name,
+                    source: cities[source],
+                    destination: cities[dest]
+                });
+                
+                alert('⚠️ No seats available! Added to waiting list.');
+                
+                document.getElementById('bookName').value = '';
+                document.getElementById('bookSource').value = '';
+                document.getElementById('bookDest').value = '';
+            }
+        }
+
+        function cancelTicket() {
+            const pnr = parseInt(document.getElementById('cancelPNR').value);
+            
+            if (isNaN(pnr)) {
+                alert('Please enter a valid PNR');
+                return;
+            }
+
+            const passengerIdx = passengers.findIndex(p => p.PNR === pnr);
+            
+            if (passengerIdx === -1) {
+                alert('Invalid PNR!');
+                return;
+            }
+
+            const passenger = passengers[passengerIdx];
+            const sourceIdx = cities.indexOf(passenger.source);
+            const destIdx = cities.indexOf(passenger.destination);
+            
+            passengers.splice(passengerIdx, 1);
+            seats[sourceIdx][destIdx]++;
+            seats[destIdx][sourceIdx]++;
+            
+            let message = `✅ Ticket with PNR ${pnr} cancelled successfully!`;
+
+            if (waitingList.length > 0) {
+                const promoted = waitingList.shift();
+                const newPNR = ++pnrCounter;
+                
+                passengers.push({
+                    PNR: newPNR,
+                    name: promoted.name,
+                    source: promoted.source,
+                    destination: promoted.destination
+                });
+                passengers.sort((a, b) => a.PNR - b.PNR);
+                
+                seats[sourceIdx][destIdx]--;
+                seats[destIdx][sourceIdx]--;
+                
+                message += `\n\n🎉 ${promoted.name} from waiting list promoted to confirmed booking! PNR: ${newPNR}`;
+            }
+            
+            alert(message);
+            document.getElementById('cancelPNR').value = '';
+            renderRoutes();
+            renderPassengers();
+            renderWaitingList();
+        }
+
+        function renderPassengers() {
+            const passengersList = document.getElementById('passengersList');
+            
+            if (passengers.length === 0) {
+                passengersList.innerHTML = '<div class="empty-state">No bookings yet</div>';
+                return;
+            }
+
+            passengersList.innerHTML = passengers.map(p => `
+                <div class="passenger-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="margin-bottom: 8px;"><span class="pnr-badge">PNR: ${p.PNR}</span></div>
+                            <div style="font-weight: 600; font-size: 18px;">${p.name}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="color: #6b7280;">${p.source} → ${p.destination}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderWaitingList() {
+            const waitingListEl = document.getElementById('waitingList');
+            
+            if (waitingList.length === 0) {
+                waitingListEl.innerHTML = '<div class="empty-state">No passengers in waiting list</div>';
+                return;
+            }
+
+            waitingListEl.innerHTML = waitingList.map((w, idx) => `
+                <div class="waiting-card" style="background: #fef3c7;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="margin-bottom: 8px;"><span class="waiting-badge">Position ${idx + 1}</span></div>
+                            <div style="font-weight: 600; font-size: 18px;">${w.name}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="color: #6b7280;">${w.source} → ${w.destination}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function findShortestRoute() {
+            const source = parseInt(document.getElementById('routeSource').value);
+            const dest = parseInt(document.getElementById('routeDest').value);
+
+            if (isNaN(source) || isNaN(dest)) {
+                alert('Please select both source and destination');
+                return;
+            }
+
+            const result = dijkstra(source, dest);
+            const routeResult = document.getElementById('routeResult');
+            
+            routeResult.innerHTML = `
+                <div class="route-result">
+                    <h3 style="margin-bottom: 15px; color: #667eea;">Shortest Route Found:</h3>
+                    <div class="route-path">
+                        ${result.path.map((city, idx) => `
+                            <span class="route-city">${city}</span>
+                            ${idx < result.path.length - 1 ? '<span class="arrow">→</span>' : ''}
+                        `).join('')}
+                    </div>
+                    <div style="font-size: 20px; font-weight: bold; color: #667eea; margin-top: 15px;">
+                        Total Distance: ${result.distance} km
+                    </div>
+                </div>
+            `;
+        }
+
+        function dijkstra(src, dest) {
+            const dist = new Array(cities.length).fill(Infinity);
+            const visited = new Array(cities.length).fill(false);
+            const parent = new Array(cities.length).fill(-1);
+            
+            dist[src] = 0;
+            
+            for (let count = 0; count < cities.length - 1; count++) {
+                let u = -1;
+                let min = Infinity;
+                
+                for (let v = 0; v < cities.length; v++) {
+                    if (!visited[v] && dist[v] <= min) {
+                        min = dist[v];
+                        u = v;
+                    }
+                }
+                
+                if (u === -1) break;
+                visited[u] = true;
+                
+                for (let v = 0; v < cities.length; v++) {
+                    if (!visited[v] && graph[u][v] && dist[u] + graph[u][v] < dist[v]) {
+                        parent[v] = u;
+                        dist[v] = dist[u] + graph[u][v];
+                    }
+                }
+            }
+            
+            const path = [];
+            let j = dest;
+            while (j !== -1) {
+                path.unshift(cities[j]);
+                j = parent[j];
+            }
+            
+            return { path, distance: dist[dest] };
+        }
+
+        function renderGraph() {
+            const graphTable = document.getElementById('graphTable');
+            let html = '<table class="graph-table"><thead><tr><th></th>';
+            
+            cities.forEach(city => {
+                html += `<th>${city}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+            
+            cities.forEach((city, i) => {
+                html += `<tr><th>${city}</th>`;
+                graph[i].forEach(val => {
+                    html += `<td>${val !== 0 ? val : '-'}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            graphTable.innerHTML = html;
+        }
+
+        // Initialize on load
+        window.onload = init;
+    </script>
+</body>
+</html>
